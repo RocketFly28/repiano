@@ -17,11 +17,11 @@
 
 设单次击键的波形为 $h(t)$（频谱 $H(f)$），周期 $T = 1/R$，第 $k$ 次击键力度 $a_k$，则输出为
 
-$x(t) = \sum_{k \ge 0} a_k\, h(t - kT)$
+$x(t) = \sum_{k \ge 0} a_{k}\, h(t - kT)$
 
 在等幅（$a_k = a$）、每次按键持续 $\tau = dT$（$d$ 为占空比，默认 0.38）的理想化情形下，其傅里叶级数给出一串离散谱线：
 
-$X(f) = H(f) \sum_{n \in \mathbb{Z}} a, d, \mathrm{sinc}(n d), \delta(f - n R), \quad \operatorname{sinc}(u) = \frac{\sin \pi u}{\pi u}$
+$X(f) = H(f) \sum_{n \in \mathbb{Z}} a, d, \mathrm{sinc}(n d), \delta(f - n R), \quad \mathrm{sinc}(u) = \frac{\sin \pi u}{\pi u}$
 
 
 由此可直接读出三条设计规则：
