@@ -1,6 +1,6 @@
 # repiano — Essence of Thought
 
-一套纯 Python 的 **repetition-pitch（重复音高）钢琴引擎**，以及用它写成的同名计算机音乐作品。
+一套由DeepSeek制作的纯 Python 的 **repetition-pitch（重复音高）钢琴引擎**，以及用它写成的计算机音乐作品。
 
 - 试听：[RELEASE/EssenceofThought.wav](RELEASE/EssenceofThought.wav)（48 kHz 立体声，约 3 分 55 秒，含混响尾）
 - 乐谱：[Doc/EssenceofThought.pdf](Doc/EssenceofThought.pdf)（仅作结构与和声说明，以音频为准）
