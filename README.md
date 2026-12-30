@@ -17,19 +17,17 @@
 
 设单次击键的波形为 $h(t)$（频谱 $H(f)$），周期 $T = 1/R$，第 $k$ 次击键力度 $a_k$，则输出为
 
-$$
-x(t) = \sum_{k \ge 0} a_k\, h(t - kT)
-$$
+$x(t) = \sum_{k \ge 0} a_k\, h(t - kT)$
 
 在等幅（$a_k = a$）、每次按键持续 $\tau = dT$（$d$ 为占空比，默认 0.38）的理想化情形下，其傅里叶级数给出一串离散谱线：
 
-X(f) = H(f) \sum_{n \in \mathbb{Z}} a, d, \operatorname{sinc}(n d), \delta(f - n R), \quad \operatorname{sinc}(u) = \frac{\sin \pi u}{\pi u}
+$X(f) = H(f) \sum_{n \in \mathbb{Z}} a, d, \mathrm{sinc}(n d), \delta(f - n R), \quad \operatorname{sinc}(u) = \frac{\sin \pi u}{\pi u}$
 
 
 由此可直接读出三条设计规则：
 
 1. **谱线间距就是 $R$**：所以 $R > 30$ Hz 时融合成基频 $\approx R$ 的虚拟音高；取 $R = f_0 / n$ 便得到击键音高 $f_0$ 的次谐波泛音列（例如敲 A5 = 880 Hz、每秒 440 次 → 虚拟 A4 = 440 Hz），纯律和弦则直接由频率比写出。
-2. **占空比 $d$ 决定音色**：系数 $d\operatorname{sinc}(nd)$ 控制各次边带的强弱；$d$ 越小越「点状」、高次边带越亮，$d \to 1$ 时脉冲糊成连续音、虚拟音高消失。因此实际门限取 $\min(\text{gate\_ms},\, d/R)$，必须明显短于周期。
+2. **占空比 $d$ 决定音色**：系数 $d\mathrm{sinc}(nd)$ 控制各次边带的强弱；$d$ 越小越「点状」、高次边带越亮，$d \to 1$ 时脉冲糊成连续音、虚拟音高消失。因此实际门限取 $\mathrm{min}(\text{gate\_ms},\, d/R)$，必须明显短于周期。
 3. **击键键位 $H(f)$ 给音色着色**：同一个虚拟音高，敲不同的键会得到不同的泛音包络。本作并非「一个键弹全曲」，而是把各声部分配到 **69 个击键键位**（C#2–B7，主用 E6 / A5 / A6 一带），共 101 段、674,625 个触键事件，纯律频率全程不取整到十二平均律。
 
 ## 作品：Essence of Thought
