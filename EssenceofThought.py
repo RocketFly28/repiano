@@ -20,8 +20,7 @@
 
 力度（手动增益表，不做自动配平）
 --------------------------------
-  不用 auto_balance：它按段 RMS 硬拉，会把密集和弦/过渡段的力度推爆。
-  这里改为固定增益表 SECTION_GAIN_DB（101 段，一段一个 dB 值），只把每段整体
+  固定增益表 SECTION_GAIN_DB（101 段，一段一个 dB 值），只把每段整体
   推/压到目标力度层级（相邻两级 2.5 dB：p=-27.9，mp=-25.4，mf=-22.9，f=-20.4 dBFS）：
 
       引子   mf → f（跑动 mf 起逐节渐强，A/E 叠层到 Ammaj7 一路推高，
@@ -42,11 +41,12 @@
 
 和声 / 音高思路
 ---------------
-  单键（默认 A6 = 1760 Hz）反复击键，用速率 R 造虚拟音高（R > 30 Hz 时为 repetition pitch）；
-  纯律三和弦直接由频率比得到（如 A3–C4–E4 = 220 : 264 : 330，公共基频 41.25 Hz）。
+  以任意击键音高（默认 A6 = 1760 Hz）反复触发，用速率 R 造虚拟音高（R > 30 Hz 时为
+  repetition pitch）；本作按声部映射到 69 个击键键位（C#2–B7），不同键位给同一虚拟音高
+  带来不同泛音着色。纯律三和弦直接由频率比得到（如 A3–C4–E4 = 220 : 264 : 330，公共基频 41.25 Hz）。
   纯 WAV 输出：所有频率按原值合成，不做十二平均律取整。
 
-运行：python EssenceofThought.py            → final.wav（完整装配，含引子/A/B/A′/小收尾）
+运行：python EssenceofThought.py            → EssenceofThought.wav（完整装配，含引子/A/B/A′/小收尾）
       python EssenceofThought.py --b        → B_section.wav（只渲染 B 段，快速试听润色）
       python EssenceofThought.py --levels   → 渲染干声并打印各段 RMS（核对力度规划）
 """
@@ -1544,7 +1544,7 @@ if __name__ == "__main__":
         offset = B_SECTION_OFFSET
     else:
         score = build_score()
-        out_path = OUT / "EssanceofThought.wav"
+        out_path = OUT / "EssenceofThought.wav"
         offset = 0
 
     if "--levels" in sys.argv:
